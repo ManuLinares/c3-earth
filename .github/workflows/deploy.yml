@@ -15,12 +15,12 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install C3 Compiler
-        run: |
-          curl -L https://github.com/c3lang/c3c/releases/download/v0.8.0_2/c3-linux.tar.gz | tar xz
-          echo "$(pwd)/c3" >> $GITHUB_PATH
+        uses: ManuLinares/setup-c3@v1
+        with:
+          version: nightly
 
       - name: Setup Emscripten
         uses: emscripten-core/setup-emsdk@v16
